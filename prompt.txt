@@ -1,24 +1,30 @@
-Set up a simple project memory for THIS repository, so you and any AI coding assistant I use later can pick up where we left off instead of re-learning the project every session.
+Set up a simple project memory for THIS repository, so you and any AI coding agent I use later can pick up where we left off.
 
-Follow these steps in order. Write down only what you can confirm from the repo. Never guess, never invent placeholder facts, and never overwrite or delete anything I already have. If a file already exists, read it and add to it.
+Follow the steps in order. Write down only what you can confirm from the project. Never guess, and never overwrite or delete anything that's already there. If a file exists, read it and add to it.
 
-1. LEARN THE PROJECT FIRST. Before writing anything, read what is actually here: the README, any package or build file (package.json, pyproject.toml, go.mod, Cargo.toml, Gemfile, composer.json, and so on) for the language and the real commands, the top-level folder layout, and the last 20 commits (git log --oneline -20). If the repo is empty or brand new, say so plainly and keep everything short.
+## 1. Learn the project first
+Read what's actually here: the README, the package or build file, the top folders, and the last 20 commits. If the project is brand new, say so and keep everything short.
 
-2. PICK THE MAIN FILE. If CLAUDE.md exists, that is the main file. Otherwise, if AGENTS.md exists, that is the main file. If neither exists, create CLAUDE.md. Create the other one as a two-line pointer that says the real content lives in the main file, so any assistant finds it.
+## 2. Pick the main file
+If AGENTS.md or CLAUDE.md is already here, use that one. If neither is, create AGENTS.md. Claude Code, Codex and Cursor all read it.
 
-3. WRITE THE MAIN FILE SHORT. A newcomer should be able to read it in about a minute. Include only: what this project is (one or two plain sentences), how to run it (the real install, dev, test, and build commands you actually found), and the rules that matter (conventions, do-not-do items, gotchas you can see). If the main file already exists, keep everything useful in it and add only what is missing.
+## 3. Keep the main file short
+A newcomer should get through it in about a minute, and it should stay under 200 lines:
+- what this project is, in one or two plain sentences
+- how to run it, with the real commands you found
+- the rules that matter
+- this sentence, word for word: "When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code."
 
-4. ADD THREE SMALL FILES in a docs folder (add to them if they exist, do not overwrite):
-   - docs/now.md: what I am working on right now. A few dated lines about the current focus. (At setup, only add.) Going forward, rewrite this file instead of piling onto it: when a line is done or quiet for about two weeks, move it out (to docs/decisions.md if it was a decision, otherwise drop it). Keep it to what is active.
-   - docs/decisions.md: decisions and why. One dated entry per real decision, newest first, each saying what was decided and the reason. Seed it from any clear decisions in the README or commit history. If none are clear, leave one line saying the file is for decisions as they come.
-   - docs/notes.md: gotchas worth not re-discovering. Seed it with any traps you noticed while reading the repo, otherwise leave one line saying what it is for.
+## 4. Add three small files in docs/
+- docs/now.md: what's being worked on right now. Rewrite it, don't pile onto it.
+- docs/decisions.md: what was decided and why, newest first, each with a date.
+- docs/notes.md: problems nobody should have to solve twice.
 
-5. WIRE THE HABIT. Add this section to the main file (adjust the paths if you used AGENTS.md as the main file):
+## 5. Add the habit to the main file
+- Start each session by reading docs/now.md.
+- When we decide something, write it in docs/decisions.md before you finish.
+- When something costs us time, write it in docs/notes.md.
+- Before you stop, update docs/now.md so the next session knows where we were.
 
-   ## How to use this memory
-   - Start each session by reading docs/now.md to see what is active.
-   - When we make a decision, write it in docs/decisions.md with the date and the reason, in the same session it happens. This is part of finishing the work, not a separate chore.
-   - When we hit a gotcha worth remembering, add it to docs/notes.md the same way.
-   - Keep this file short. When a section gets long, move the detail into a docs file and leave a one-line pointer here.
-
-6. REPORT BACK with a short list of exactly what you created or changed. Nothing else.
+## 6. Report back
+List exactly what you created or changed. If you found a place where the project's own files and its code disagree, list that too. Nothing else.

@@ -58,7 +58,7 @@ That is a cache entry doing its job: the expensive computation (the reasoning) h
 
 ## Failure modes
 
-- **ADRs that do not name alternatives.** "We chose A" is a note. "We chose A over B and C, because" is a cache entry: it answers the re-derivation, which is the whole point.
+- **ADRs that do not name alternatives.** "We chose A" is a note. "We chose A over B and C, because" is a cache entry: the next person can see what you already ruled out, so nobody works it out again.
 - **A stale cache.** A decision changed but the ADR was not superseded, so reviewers check against a rule that no longer holds. Invalidate on change, always.
 - **Reviewing against the repo anyway.** If your judges keep reloading the whole project instead of trusting the index, you never get the savings. The discipline is to trust the cache for the hits and spend attention only on the misses.
 - **Writing ADRs nobody reads.** The cache only pays off if reviews actually consult it. An ADR folder that reviewers ignore is cost with no return.
