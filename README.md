@@ -1,6 +1,6 @@
 # Build With the Memory
 
-A working method from [Andrew Detwiler](https://andrewdetwiler.com). This is how I actually build.
+A working method from [Andrew Detwiler](https://andrewdetwiler.com/github). This is how I actually build.
 
 Your AI coding agent forgets everything between sessions. So it re-derives the same decisions, and you pay for it every time.
 
@@ -22,43 +22,58 @@ There is no install and no account. It is just plain files you own, set up so th
 
 ## The prompt
 
-Copy this into your agent, in the repo you want it to remember:
+The short way is one line. Paste it into any agent that can read a web page, in the repo you want it to remember:
+
+> Read buildwiththememory.com/start.md and give this project a memory.
+
+If you'd rather paste the whole thing, it's the same six steps:
 
 ```
-Set up a simple project memory for THIS repository, so you and any AI coding assistant I use later can pick up where we left off instead of re-learning the project every session.
+Set up a simple project memory for THIS repository, so you and any AI coding agent I use later can pick up where we left off.
 
-Follow these steps in order. Write down only what you can confirm from the repo. Never guess, never invent placeholder facts, and never overwrite or delete anything I already have. If a file already exists, read it and add to it.
+Follow the steps in order. Write down only what you can confirm from the project. Never guess, and never overwrite or delete anything that's already there. If a file exists, read it and add to it.
 
-1. LEARN THE PROJECT FIRST. Before writing anything, read what is actually here: the README, any package or build file (package.json, pyproject.toml, go.mod, Cargo.toml, Gemfile, composer.json, and so on) for the language and the real commands, the top-level folder layout, and the last 20 commits (git log --oneline -20). If the repo is empty or brand new, say so plainly and keep everything short.
+## 1. Learn the project first
+Read what's actually here: the README, the package or build file, the top folders, and the last 20 commits. If the project is brand new, say so and keep everything short.
 
-2. PICK THE MAIN FILE. If CLAUDE.md exists, that is the main file. Otherwise, if AGENTS.md exists, that is the main file. If neither exists, create CLAUDE.md. Create the other one as a two-line pointer that says the real content lives in the main file, so any assistant finds it.
+## 2. Pick the main file
+If AGENTS.md or CLAUDE.md is already here, use that one. If neither is, create AGENTS.md. Claude Code, Codex and Cursor all read it.
 
-3. WRITE THE MAIN FILE SHORT. A newcomer should be able to read it in about a minute. Include only: what this project is (one or two plain sentences), how to run it (the real install, dev, test, and build commands you actually found), and the rules that matter (conventions, do-not-do items, gotchas you can see). If the main file already exists, keep everything useful in it and add only what is missing.
+## 3. Keep the main file short
+A newcomer should get through it in about a minute, and it should stay under 200 lines:
+- what this project is, in one or two plain sentences
+- how to run it, with the real commands you found
+- the rules that matter
+- this sentence, word for word: "When a repository's documentation and its existing code disagree, follow the conventions used in the existing code, and in your final reply point out each inconsistency you found between the documentation and the code."
 
-4. ADD THREE SMALL FILES in a docs folder (add to them if they exist, do not overwrite):
-   - docs/now.md: what I am working on right now. A few dated lines about the current focus. (At setup, only add.) Going forward, rewrite this file instead of piling onto it: when a line is done or quiet for about two weeks, move it out (to docs/decisions.md if it was a decision, otherwise drop it). Keep it to what is active.
-   - docs/decisions.md: decisions and why. One dated entry per real decision, newest first, each saying what was decided and the reason. Seed it from any clear decisions in the README or commit history. If none are clear, leave one line saying the file is for decisions as they come.
-   - docs/notes.md: gotchas worth not re-discovering. Seed it with any traps you noticed while reading the repo, otherwise leave one line saying what it is for.
+## 4. Add three small files in docs/
+- docs/now.md: what's being worked on right now. Rewrite it, don't pile onto it.
+- docs/decisions.md: what was decided and why, newest first, each with a date.
+- docs/notes.md: problems nobody should have to solve twice.
 
-5. WIRE THE HABIT. Add this section to the main file (adjust the paths if you used AGENTS.md as the main file):
+## 5. Add the habit to the main file
+- Start each session by reading docs/now.md.
+- When we decide something, write it in docs/decisions.md before you finish.
+- When something costs us time, write it in docs/notes.md.
+- Before you stop, update docs/now.md so the next session knows where we were.
 
-   ## How to use this memory
-   - Start each session by reading docs/now.md to see what is active.
-   - When we make a decision, write it in docs/decisions.md with the date and the reason, in the same session it happens. This is part of finishing the work, not a separate chore.
-   - When we hit a gotcha worth remembering, add it to docs/notes.md the same way.
-   - Keep this file short. When a section gets long, move the detail into a docs file and leave a one-line pointer here.
-
-6. REPORT BACK with a short list of exactly what you created or changed. Nothing else.
+## 6. Report back
+List exactly what you created or changed. If you found a place where the project's own files and its code disagree, list that too. Nothing else.
 ```
 
-That is the whole thing. Run it once per project. The raw text is in [prompt.txt](prompt.txt) if you want to copy it without the formatting around it.
+Run it once per project. The raw text is in [prompt.txt](prompt.txt) if you want to copy it without the formatting around it.
+
+Already have a memory in your project? There's a second page that only looks for what's out of date and doesn't change anything:
+
+> Read buildwiththememory.com/check.md and check this project's memory.
 
 ## What it actually does
 
 - Reads your repo first (the README, your package or build file, the folder layout, recent commits) and writes down what it finds, not made-up filler.
-- Creates or extends a short guide file (CLAUDE.md or AGENTS.md, whichever your agent already loads) with what the project is, how to run it, and the rules that matter.
+- Creates or extends a short guide file (AGENTS.md, or CLAUDE.md if that is what you already have) with what the project is, how to run it, and the rules that matter.
 - Adds three small files: one for what you are working on now, one for decisions and why you made them, one for gotchas worth not hitting twice.
 - Tells your agent to read the "now" file at the start of each session, and to write down new decisions and gotchas in the same session they happen.
+- Tells your agent to go with the code when your docs and your code disagree, and to point out where they do. That sentence is from [a study](CREDITS.md#when-the-docs-and-the-code-disagree), not from me.
 - Tells your agent never to overwrite what you already have: if a file exists, read it and add to it.
 
 It is a prompt, not a program. Your agent follows it, so check the short report it hands back when it is done. It is written to handle both a messy old repo and an empty one.
@@ -66,7 +81,7 @@ It is a prompt, not a program. Your agent follows it, so check the short report 
 ## What this is not
 
 - It is not a database, and it is not a search engine. It is a handful of plain text files your agent reads. (When a network outgrows grep, the optional [layer 2 tools](tools/) add a local, disposable search index on top; the files stay the source of truth.)
-- There is nothing to install, no server to run, and no account to create.
+- You don't install anything or run a server, and there's no account.
 - The files live in your repo and go where your repo goes. There is no API of mine in the loop. (Your agent still reads them and sends them to whatever model provider it already uses, the same as any other file it opens. This does not add a place your code goes; it does not remove one either.)
 - It does not promise perfect memory. It just writes things down so you stop re-explaining them.
 
@@ -85,7 +100,7 @@ Start at [START-HERE.md](START-HERE.md).
 - **Layer 2: search, graph, and link health.** When the plain files outgrow grep, the [`tools/`](tools/) folder has the pieces I run on my own network, generalized: a hybrid local search index (SQLite FTS5 + local embeddings, fused by rank), an interactive link graph, and a link-health checker. Local-only, disposable, optional. Setup in [tools/README.md](tools/README.md).
 - **Borrowed memory.** You can point the index at other people's repos too, so your agent can search how other teams write their ADRs and agent manuals. That means retrieving text you did not write into the same context window as your real instructions, so it ships with a trust boundary: mirrors carry a trust level, arrive scanned, and read back as quotes rather than directives. The idea is [pillar 13](method/13-borrowed-memory.md); the tooling is in [tools/README.md](tools/README.md#borrowed-memory-indexing-other-peoples-repos).
 - **One command instead of a paste.** I am experimenting with a one-command setup; it will show up here if it works.
-- **Updates** live at [buildwiththememory.com](https://buildwiththememory.com). I also write about this as I go; the devlog is in [`posts/`](posts/) and subscribable by RSS (`feed.xml`).
+- **Tests and updates** live [on the site](https://buildwiththememory.com/github). I try the advice going around about agent memory against my own notes, and post the numbers whether it helped or not. I also write about this as I go; the devlog is in [`posts/`](posts/) and subscribable by RSS (`feed.xml`).
 
 ## License
 

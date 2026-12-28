@@ -32,6 +32,6 @@ copy, and keep.
 
 I do not have all the answers. AI gets things wrong, the network takes real
 upkeep, and the human is still the bottleneck by design. I am writing this down
-because it works for me, and because writing it down is the whole point.
+because it works for me.
 
 More to come. If you want to follow along, the feed is in the README.

@@ -14,6 +14,10 @@ I changed how it works to fit how I build: every question is one tap-to-pick pro
 
 (Pocock's `wayfinder` skill orchestrates over grill-with-docs for work too big for one session. I do not use it here, but it is worth a look.)
 
+## When the docs and the code disagree
+
+The sentence in step 3 of the prompt, about following the code when it and the documentation disagree, comes word for word from [a preprint from October 2026](https://arxiv.org/abs/2610.30571). They tried it with Claude Code and Codex. Without it, most runs followed the outdated file.
+
 ## Everything else
 
 The judge-panel pillar (pillar 6) is grounded in the LLM-as-judge reliability literature, cited in [`research/landscape-2026.md`](research/landscape-2026.md). The rest of the pillars come from my own work building with agents day to day, and where they sit next to other people's tools that is mapped in the same research shelf. If you find a place where this borrows an idea I have not credited, tell me and I will fix it here.
